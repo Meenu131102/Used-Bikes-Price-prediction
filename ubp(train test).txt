@@ -1,0 +1,45 @@
+#import libraries
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn import metrics
+import pickle
+#data collection and processing
+#loading data from csv price to pandas dataframe
+bike_dataset = pd.read_csv("Used_Bikes.csv")
+#encoding "bike_name" column
+bike_dataset.replace({'brand':{'Bajaj':0,'Hero':1,'Royal Enfield':2,'Yamaha':3,
+                                  'Honda':4,'Suzuki':5,'TVS':6,'KTM':7,'Harley-Davidson':8,
+                                  'Kawasaki':9,'Hyosung':10,'Benelli':11,'Mahindra':12,
+                                  'Triumph':13,'Ducati':14,'BMW':15,'Jawa':16,'MV':18,'Indian':19,
+                                  'Ideal':20,'Rajdoot':21,'LML':22,'Yezdi':23}},inplace = True)
+bike_dataset.replace({'owner':{'First Owner':0,'Second Owner':1,'Third Owner':2,'Fourth Owner Or More':3}},inplace = True)
+#splitting the dataset into training and test data
+X = bike_dataset.drop(['bike_name','city','age'],axis=1)
+Y = bike_dataset['price']
+#encoding "owner" column
+
+X_train, X_test, Y_train, Y_test = train_test_split(X,Y,test_size=0.20,random_state = 2)
+#loading the linear regression model
+lin_reg_model = LinearRegression()
+lin_reg_model.fit(X_train, Y_train)
+#prediction on trainning data
+
+training_data_prediction = lin_reg_model.predict(X_train)
+#R squared Error
+error_score = metrics.r2_score(Y_train, training_data_prediction)
+print('R squared Error : ',error_score)
+
+lin_reg_model.fit(X_test, Y_test)
+#prediction for test data
+test_data_prediction = lin_reg_model.predict(X_test)
+#R squared Error
+error_score = metrics.r2_score(Y_test, test_data_prediction)
+print('R squared Error (test data): ',error_score)
+
+pickle.dump(lin_reg_model, open('LinearRegressionmodel.pkl','wb'))
+model = pickle.load(open('LinearRegressionmodel.pkl','rb'))
+
+ 
+
+

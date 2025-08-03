@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Used Bikes' Price Predictor</title>
+  <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
+<link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style2.css') }}">
+
+</head>
+
+<body>
+ <div class = "login">
+        <h1>Predict Price of Used Bikes</h1>
+     <h3> Enter the following values to predict the Price of the used Bikes</h3>
+     <form action="{{ url_for('predict')}}"method="post">
+	<input type="text" name="kmsdriven" placeholder="Kilometers Driven" required="required" /><br>
+	<input type="text" name="age" placeholder="Age" required="required" /><br>
+        <input type="text" name="power" placeholder="Power" required="required" /></br></br>
+	   
+            
+    <button type="submit" class="button">Predict</button>
+    </form>
+<br>
+<br>
+{{ prediction_text }}
+ </div>
+
+</body>
+</html>
+
+
